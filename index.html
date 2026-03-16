@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Undangan Spesial</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(#ffd6e7,#ffffff);
+text-align:center;
+}
+
+.header{
+background:#d63384;
+color:white;
+padding:80px 20px;
+}
+
+.card{
+background:white;
+max-width:500px;
+margin:40px auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+img{
+width:100%;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.countdown{
+font-size:22px;
+color:#d63384;
+margin-top:15px;
+}
+
+button{
+padding:12px 20px;
+background:#d63384;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>Undangan Spesial</h1>
+<p>Kami mengundang Anda untuk hadir</p>
+</div>
+
+<div class="card">
+
+<!-- FOTO RANDOM DARI INTERNET -->
+<img src="https://picsum.photos/500/300?random=1">
+
+<h2>Acara Spesial</h2>
+
+<p>
+Tanggal : 20 April 2026<br>
+Jam : 18:00<br>
+Tempat : Ho Chi Minh City
+</p>
+
+<div id="countdown" class="countdown"></div>
+
+<button onclick="playMusic()">Buka Undangan</button>
+
+<br><br>
+
+<a href="https://maps.google.com" target="_blank">
+<button>Lihat Lokasi</button>
+</a>
+
+</div>
+
+<!-- MUSIK DARI INTERNET -->
+<audio id="musik" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function playMusic(){
+document.getElementById("musik").play();
+}
+
+var countDate = new Date("Apr 20, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+var distance = countDate - now;
+
+var days = Math.floor(distance/(1000*60*60*24));
+var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days + " Hari " + hours + " Jam " +
+minutes + " Menit " + seconds + " Detik";
+
+},1000);
+
+</script>
+
+</body>
+</html>
